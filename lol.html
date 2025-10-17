@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head> 
+    <title>Recipe & Nav Bar</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+        }
+
+        nav {
+            overflow: hidden;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav li a {
+            background-color: #FFC300; 
+            display: block;
+            color: #111; 
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav li a:hover {
+            background-color: #e008e0; 
+            color: white; 
+            text-decoration: underline wavy rgb(0, 0, 0);
+        }
+
+        nav li a:active {
+            background-color: #C70039; 
+            color: white; 
+        }
+
+        .recipe-content {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Schedule</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+
+    <div class="recipe-content">
+        <dl>
+            <dt>I. Chop potatoes into quarters</dt>
+            <dt>II. Simmer in salted water for 15-20 minuts until tender</dt>
+            <dd>
+                <ul>
+                    <li>1kg King Edward potatoes</li>
+                    <li>100ml milk</li>
+                    <li>50g salted butter</li>
+                    <li>Freshly grated nutmeg</li>
+                    <li>Salt and pepper to taste</li>
+                </ul>
+                <dl>
+                    <dt>Sashimi</dt>
+                    <dd>Sliced raw fish served with condiments</dd>
+                    <dt>Scale</dt>
+                    <dd>A Device used to measure the weight of ingredients. A technique by which the scales are removed from the skin of fish.</dd>
+                </dl>
+            </dd>
+            <dt>III. Heat milk, butter and nutmeg</dt>
+            <dt>IV. Drain potatoes and mash</dt>
+            <dt>V. Mix in the milk texture</dt>
+        </dl>
+    </div>
+
+</body>
+</html>

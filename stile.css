@@ -1,0 +1,241 @@
+/* Import a clean, modern font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+/* --- LIGHT MODE & FONT DEFINITIONS (DEFAULT) --- */
+:root {
+    --primary-color: #007bff; /* Changed from purple to a modern blue */
+    --primary-hover-color: rgba(255, 255, 255, 0.2);
+    --active-page-color: rgba(0, 0, 0, 0.2);
+    --pressed-color: rgba(0, 0, 0, 0.3);
+    --background-color: #f8f9fa; /* Slightly softer white */
+    --surface-color: #ffffff;
+    --text-color: #212529; /* High-contrast dark gray for text */
+    --border-color: #dee2e6;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --link-color: #007bff;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- AUTOMATIC DARK MODE --- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-color: #3b82f6; /* A brighter blue for dark backgrounds */
+        --primary-hover-color: rgba(255, 255, 255, 0.2);
+        --active-page-color: rgba(255, 255, 255, 0.1);
+        --pressed-color: rgba(255, 255, 255, 0.2);
+        --background-color: #121212;
+        --surface-color: #1e1e1e;
+        --text-color: #e2e8f0; /* Off-white for text */
+        --border-color: #373737;
+        --shadow-color: rgba(0, 0, 0, 0.2);
+        --link-color: #60a5fa;
+    }
+
+    img {
+        filter: brightness(.85) contrast(1.1);
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar {
+    background-color: var(--primary-color);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px var(--shadow-color);
+}
+
+.navbar ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar li {
+    margin: 0 10px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.navbar a:hover {
+    background-color: var(--primary-hover-color);
+}
+
+.navbar a.active {
+    background-color: var(--active-page-color);
+}
+
+.navbar a:active {
+    background-color: var(--pressed-color);
+    transform: translateY(1px);
+}
+
+.main-content-wrapper {
+    display: flex;
+    padding: 30px;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 30px auto;
+    background-color: var(--surface-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.profile-card {
+    flex: 0 0 250px;
+    text-align: center;
+}
+
+/* --- LAB 3: IMAGE HOVER STYLES --- */
+.profile-img-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    border: 4px solid rosybrown; 
+}
+.profile-img-container{
+    border-color: var(rosiebrown);
+}
+.profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: block;
+    transition: filter 0.5s ease;
+}
+.profile-img-container:hover .profile-img {
+    filter: sepia(80%) brightness(1.1);
+}
+
+.profile-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;    
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.overlay-name {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 100%;
+    height: 20%;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+.profile-img-container:hover .profile-overlay {
+    opacity: 1;
+}
+/* --- END OF HOVER STYLES --- */
+
+.profile-card h3 {
+    margin-top: 0;
+    font-size: 1.6em;
+    margin-bottom: 20px;
+}
+
+.profile-card p {
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.profile-card a {
+    color: var(--link-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.profile-card a:hover {
+    text-decoration: underline;
+}
+
+.text-content {
+    flex-grow: 1;
+}
+
+.text-content h2 {
+    font-size: 1.8em;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+    
+.text-content h2:first-of-type {
+    margin-top: 0;
+}
+
+.text-content p, .text-content ul {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.pool-kit-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    text-align: center;
+}
+
+.pool-kit-gallery img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+
+/* Responsive Design for smaller screens */
+@media (max-width: 768px) {
+    .main-content-wrapper {
+        flex-direction: column;
+        padding: 15px;
+        margin: 10px;
+        gap: 20px;
+    }
+
+    .profile-card {
+        flex: none;
+        width: 100%;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 20px;
+        margin-bottom: 0;
+    }
+}

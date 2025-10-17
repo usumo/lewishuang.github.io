@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lewis Huang - Lab Assignment 3</title>
+
+<!-- Link to your CSS -->
+<link rel="stylesheet" href="css.css">
+
+<style>
+/* --- FADING OVERLAY (Task 1) --- */
+.profile-img-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #e0e0e0;
+}
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+.profile-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-image: url('pepe.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+}
+.profile-img-container:hover .profile-overlay {
+    opacity: 1;
+}
+.overlay-name {
+    position: absolute;
+    left: 0;
+    bottom: 15%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    padding: 8px 0;
+    font-size: 1.1em;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+}
+/* optional subtle border ring */
+.profile-img-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 4px solid rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+<nav class="navbar">
+  <ul>
+    <li><a href="idk.html" class="active">Home</a></li>
+    <li><a href="poolkit.html">My pool kit</a></li>
+    <li><a href="schedule.html">Schedule</a></li>
+  </ul>
+</nav>
+
+<div class="main-content-wrapper">
+  <div class="profile-card">
+    
+    <!-- 🧩 Combined Tasks -->
+    <div class="profile-img-container">
+      <!-- Original Image + clickable face region -->
+      <img src="pepe_hover.png" alt="Original" class="profile-img" usemap="#faceMap">
+      
+      <!-- Overlay fades in on hover -->
+      <div class="profile-overlay">
+        <div class="overlay-name">Lewis Huang</div>
+      </div>
+    </div>
+
+    <!-- Task 2: Image Map -->
+    <map name="faceMap">
+      <!-- Adjust polygon points if face region changes -->
+      <area shape="poly"
+            coords="55,35,140,35,155,100,100,160,45,100"
+            href="https://www.google.com"
+            alt="Face"
+            target="_blank">
+    </map>
+
+    <h3>Lewis Huang</h3>
+    <p><strong>Favorite Site:</strong> <a href="https://www.google.com" target="_blank">Google</a></p>
+    <p><strong>Email:</strong> <a href="mailto:yanghuang1504@gmail.com">yanghuang1504@gmail.com</a></p>
+  </div>
+
+  <div class="text-content">
+    <h2>About Me</h2>
+    <p>I love eating, technology, and especially pool. I’m learning web programming to make creative projects like this.</p>
+    <h2>My Hobbies</h2>
+    <p>Coding, watching movies, and playing pool – the game that keeps both my hands and brain active.</p>
+  </div>
+</div>
+</body>
+</html>

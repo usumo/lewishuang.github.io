@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Effect Side-by-Side</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .comparison-container {
+            text-align: center;
+        }
+
+        .image-wrapper {
+            /* This makes the images behave like block elements but flow inline */
+            display: inline-block;
+
+            /* This creates a 5px margin on each side, totaling 10px between them */
+            margin: 0 5px; 
+
+            /* Styling for the border */
+            border: 10px solid #4a4a4a;
+            border-radius: 4px;
+
+            /* Ensures the image fits within the border box */
+            font-size: 0; /* Removes extra space under the image */
+        }
+
+        .image-wrapper img {
+            max-width: 400px; /* Adjust size as needed */
+            height: auto;
+            display: block; /* Removes extra space under the image */
+        }
+
+        .sepia-effect img {
+            /* Applies the sepia effect */
+            filter: sepia(100%) contrast(110%);
+            -webkit-filter: sepia(100%) contrast(110%);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="comparison-container">
+        <h2>Original vs. Filtered</h2>
+        
+        <div class="image-wrapper">
+            <img src="pepe.jpg" alt="Original Image">
+        </div>
+        
+        <div class="image-wrapper sepia-effect">
+            <img src="pepe.jpg" alt="Image with sepia effect">
+        </div>
+
+    </div>
+
+</body>
+</html>

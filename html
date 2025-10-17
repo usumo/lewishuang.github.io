@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Overlay & Image Map Demo</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <!-- Task 1: Profile Overlay Fade Effect -->
+  <div class="profile-img-container">
+    <img src="pepe.jpg" class="profile-img" alt="Profile" usemap="#facemap">
+    <div class="profile-overlay">
+      <img src="pepe_hover.png" class="profile-img hover-img" alt="Profile Hover">
+      <span class="description-box">Description goes here</span>
+    </div>
+  </div>
+
+  <!-- Task 2: Image Map Over Face -->
+  <map name="facemap">
+    <!-- Poly coordinates below are just an example! Use accurate points for your image -->
+    <area shape="poly" coords="80,60, 110,60, 120,90, 110,130, 80,130, 70,90" href="https://example.com" alt="Face Link">
+  </map>
+</body>
+</html>
